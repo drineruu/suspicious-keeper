@@ -1,9 +1,11 @@
 <script setup>
 import { useGame } from '../composables/useGame.js'
+import { useInstall } from '../composables/useInstall.js'
 import dog from '../assets/suspicious_dog.png'
 import PrimaryButton from './PrimaryButton.vue'
 
-const { startFromHome, goHowToPlay, goWriteReview } = useGame()
+const { startFromHome, goHowToPlay, goWriteReview, goInstallGuide } = useGame()
+const { installed } = useInstall()
 </script>
 
 <template>
@@ -27,6 +29,9 @@ const { startFromHome, goHowToPlay, goWriteReview } = useGame()
     <div class="mt-10 flex flex-col gap-3">
       <PrimaryButton @click="startFromHome">Start Game</PrimaryButton>
       <PrimaryButton variant="secondary" @click="goHowToPlay">How to Play</PrimaryButton>
+      <PrimaryButton v-if="!installed" variant="secondary" @click="goInstallGuide">
+        Add to Home Screen
+      </PrimaryButton>
       <PrimaryButton variant="ghost" @click="goWriteReview">Write a review</PrimaryButton>
     </div>
   </section>

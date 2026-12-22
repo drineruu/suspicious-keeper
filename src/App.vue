@@ -1,7 +1,8 @@
 <script setup>
-import { onMounted, onUnmounted } from 'vue'
+import { onMounted, onUnmounted, watch } from 'vue'
 import { useGame } from './composables/useGame.js'
 import { useRefreshGuard } from './composables/useRefreshGuard.js'
+import { startAppUpdates } from './pwa/appUpdate.js'
 import AppHeader from './components/AppHeader.vue'
 import ConfirmDialog from './components/ConfirmDialog.vue'
 import GameResults from './components/GameResults.vue'
@@ -9,6 +10,7 @@ import GameSettings from './components/GameSettings.vue'
 import GameStarted from './components/GameStarted.vue'
 import HomeScreen from './components/HomeScreen.vue'
 import HowToPlay from './components/HowToPlay.vue'
+import InstallGuide from './components/InstallGuide.vue'
 import PlayerSetup from './components/PlayerSetup.vue'
 import PrimaryButton from './components/PrimaryButton.vue'
 import RefreshConfirmModal from './components/RefreshConfirmModal.vue'
@@ -29,12 +31,24 @@ function warnIfGameActive(event) {
   event.returnValue = 'Refreshing will end the current game.'
 }
 
+// A new version loads only when no game is running, and either the home
+// screen is showing or the app is in the background.
+const appUpdates = startAppUpdates({
+  isSafeToReload: () =>
+    !isGameActive.value && (phase.value === PHASES.HOME || document.hidden),
+})
+
+watch(phase, (current) => {
+  if (current === PHASES.HOME) appUpdates.applyIfReady()
+})
+
 onMounted(() => {
   window.addEventListener('beforeunload', warnIfGameActive)
 })
 
 onUnmounted(() => {
   window.removeEventListener('beforeunload', warnIfGameActive)
+  appUpdates.stop()
 })
 </script>
 
@@ -45,6 +59,7 @@ onUnmounted(() => {
       <HomeScreen v-if="phase === PHASES.HOME" />
       <HowToPlay v-else-if="phase === PHASES.HOW_TO_PLAY" />
       <WriteReview v-else-if="phase === PHASES.WRITE_REVIEW" />
+      <InstallGuide v-else-if="phase === PHASES.INSTALL_GUIDE" />
       <PlayerSetup v-else-if="phase === PHASES.PLAYER_SETUP" />
       <GameSettings v-else-if="phase === PHASES.SETTINGS" />
       <RoleReveal v-else-if="phase === PHASES.ROLE_REVEAL" />

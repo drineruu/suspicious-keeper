@@ -12,7 +12,6 @@ const {
   showImpostorHint,
   hasSeenCurrentRole,
   isLastPlayer,
-  nextPlayerName,
   starterName,
   markRoleSeen,
   passToNextPlayer,
@@ -39,13 +38,6 @@ const {
       <div v-if="revealStep === 'everyoneReady'" class="fade-up rounded-xl border-2 border-ink bg-panel p-6 text-center shadow-game">
         <p class="font-display text-3xl leading-tight text-ink">Everyone has their role!</p>
         <p class="mt-8 text-xl font-bold text-ink"><span class="text-pine">{{ starterName }}</span> will start the round.</p>
-        <p class="mt-4 text-base text-muted">
-          {{
-            showImpostorHint
-              ? 'Give the first clue, then go around the group.'
-              : 'Give the first clue. The first speaker is a Keeper.'
-          }}
-        </p>
         <div class="mt-8">
           <PrimaryButton @click="startPlaying">Start Game</PrimaryButton>
         </div>
@@ -71,9 +63,10 @@ const {
         <PrimaryButton
           v-if="hasSeenCurrentRole"
           :key="currentPlayerIndex"
+          class="nudge"
           @click="passToNextPlayer"
         >
-          {{ isLastPlayer ? 'Continue' : `Pass to ${nextPlayerName}` }}
+          {{ isLastPlayer ? 'Continue' : 'Next Player' }}
         </PrimaryButton>
       </Transition>
     </div>

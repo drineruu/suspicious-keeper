@@ -8,7 +8,7 @@ defineProps({
 </script>
 
 <template>
-  <header class="px-5 pt-5">
+  <header class="px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
     <div class="mx-auto max-w-md">
       <p
         class="font-display tracking-tight text-ink"

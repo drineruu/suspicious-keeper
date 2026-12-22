@@ -48,6 +48,7 @@ The app does **not** manage clues, discussion, or voting. Those happen around th
 - Pass-the-phone role reveal with a hidden transition between players
 - Game started, reveal confirmation, results, Play Again, New Game, and Quit
 - Mobile-first layout and GitHub Pages deployment
+- Installable on iPhone and Android, with an illustrated Add to Home Screen guide and offline play
 
 ## Tech stack
 
@@ -116,6 +117,14 @@ VITE_BASE=/suspicious-keeper/ npm run deploy
 ```
 
 Do not hardcode GitHub Pages paths in Vue components.
+
+## Installable app (PWA)
+
+- [`public/manifest.webmanifest`](public/manifest.webmanifest) sets the app name, icons, and full-screen display.
+- [`src/pwa/sw.template.js`](src/pwa/sw.template.js) is the service worker. `npm run build` fills in the list of built files and writes `dist/sw.js`, so the game works offline. It does not run in `npm run dev`; use `npm run build` and `npm run preview` to test it.
+- [`src/pwa/appUpdate.js`](src/pwa/appUpdate.js) keeps a home screen install up to date. It checks for a new `sw.js` whenever the app returns to the foreground (and every 30 minutes while open), then reloads into the new version once no game is running and the home screen is showing, or the app is in the background.
+- If you add a file to `public/` that must work offline, add it to `PUBLIC_FILES` in [`vite.config.js`](vite.config.js).
+- The guide is [`src/components/InstallGuide.vue`](src/components/InstallGuide.vue) and its drawings are in [`src/components/InstallStepArt.vue`](src/components/InstallStepArt.vue). The Home Screen button is hidden once the app is installed.
 
 ## How to modify words.json
 

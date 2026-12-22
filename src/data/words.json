@@ -684,6 +684,14 @@
       { "word": "Armageddon", "hint": "War", "difficulty": "hard" },
       { "word": "Fiery furnace", "hint": "Flames", "difficulty": "medium" },
       { "word": "Crossing the Jordan", "hint": "Ark", "difficulty": "hard" }
+    ],
+    "Objects": [
+      { "word": "Ark", "hint": "Flood", "difficulty": "easy" },
+      { "word": "Lamb", "hint": "Passover", "difficulty": "easy" },
+      { "word": "Trumpets", "hint": "Fall of Jericho", "difficulty": "medium" },
+      { "word": "Spirit", "hint": "Pentecost", "difficulty": "medium" },
+      { "word": "War", "hint": "Armageddon", "difficulty": "hard" },
+      { "word": "Flames", "hint": "Fiery furnace", "difficulty": "medium" }
     ]
   },
   "Ministry": [
@@ -715,15 +723,14 @@
     { "word": "Midweek Meeting", "hint": "Congregation", "difficulty": "medium" },
     { "word": "Ministry School", "hint": "Training", "difficulty": "medium" },
     { "word": "Student Assignment", "hint": "Demonstration", "difficulty": "medium" },
-    { "word": "Demonstration", "hint": "Conversation", "difficulty": "medium" },
     { "word": "Broadcasting", "hint": "Screen", "difficulty": "medium" },
-    { "word": "Conversation Starter", "hint": "Question", "difficulty": "medium" },
     { "word": "Scripture", "hint": "Bible", "difficulty": "easy" },
     { "word": "Bible Verse", "hint": "Chapter", "difficulty": "easy" },
     { "word": "Brochure", "hint": "Literature", "difficulty": "easy" },
     { "word": "Tract", "hint": "Small", "difficulty": "easy" },
     { "word": "Publication", "hint": "Magazine", "difficulty": "easy" },
-    { "word": "JW Library", "hint": "App", "difficulty": "easy" },
+    { "word": "Magazine", "hint": "Read", "difficulty": "easy" },
+    { "word": "JW Library", "hint": "Purple", "difficulty": "easy" },
     { "word": "jw.org", "hint": "Website", "difficulty": "easy" },
     { "word": "Meeting Invitation", "hint": "Kingdom Hall", "difficulty": "medium" },
     { "word": "Kingdom Hall", "hint": "House", "difficulty": "easy" },
@@ -731,7 +738,6 @@
     { "word": "Service Meeting", "hint": "Ministry", "difficulty": "hard" },
     { "word": "Service Group", "hint": "Ministry", "difficulty": "medium" },
     { "word": "Service Overseer", "hint": "Ministry", "difficulty": "hard" },
-    { "word": "Field Service Group", "hint": "Ministry", "difficulty": "medium" },
     { "word": "Partner", "hint": "Ministry", "difficulty": "easy" },
     { "word": "Pioneer Meeting", "hint": "Pioneer", "difficulty": "hard" },
     { "word": "Bethel", "hint": "Service", "difficulty": "medium" },
@@ -746,10 +752,9 @@
     { "word": "Disciples", "hint": "Jesus", "difficulty": "easy" },
     { "word": "Good News", "hint": "Bible", "difficulty": "easy" },
     { "word": "Householder", "hint": "Door", "difficulty": "medium" },
-    { "word": "Interested Person", "hint": "Bible", "difficulty": "medium" },
+    { "word": "Return Visit", "hint": "Follow-up", "difficulty": "medium" },
     { "word": "Bible Student", "hint": "Study", "difficulty": "medium" },
     { "word": "Doorstep", "hint": "House", "difficulty": "easy" },
-    { "word": "Meeting for Field Service", "hint": "Ministry", "difficulty": "medium" },
     { "word": "Prayer", "hint": "Protection", "difficulty": "easy" },
     { "word": "Territory Map", "hint": "Area", "difficulty": "medium" },
     { "word": "Preaching Bag", "hint": "Ministry", "difficulty": "medium" }

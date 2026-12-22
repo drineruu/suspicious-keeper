@@ -157,10 +157,6 @@ export function useGame() {
   const canAddPlayer = computed(() => state.players.length < MAX_PLAYERS)
   const canRemovePlayer = computed(() => state.players.length > MIN_PLAYERS)
   const isLastPlayer = computed(() => state.currentPlayerIndex >= state.players.length - 1)
-  const nextPlayerName = computed(() => {
-    if (state.currentPlayerIndex >= state.players.length - 1) return ''
-    return state.players[state.currentPlayerIndex + 1] || ''
-  })
   const isGameActive = computed(() =>
     [
       PHASES.ROLE_REVEAL,
@@ -201,6 +197,10 @@ export function useGame() {
 
   function goWriteReview() {
     state.phase = PHASES.WRITE_REVIEW
+  }
+
+  function goInstallGuide() {
+    state.phase = PHASES.INSTALL_GUIDE
   }
 
   function startFromHome() {
@@ -433,7 +433,6 @@ export function useGame() {
     canAddPlayer,
     canRemovePlayer,
     isLastPlayer,
-    nextPlayerName,
     isGameActive,
     eliminatedIndexes,
     lastVote,
@@ -444,6 +443,7 @@ export function useGame() {
     goHome,
     goHowToPlay,
     goWriteReview,
+    goInstallGuide,
     startFromHome,
     setPlayerName,
     addPlayer,

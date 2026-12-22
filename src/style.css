@@ -79,48 +79,6 @@ textarea:focus-visible {
   animation: fade-up 280ms ease-out;
 }
 
-.swipe-cue {
-  display: block;
-}
-
-.swipe-chevron {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: swipe-chevron 1.7s ease-in-out infinite;
-}
-
-.swipe-chevron-2 {
-  animation-delay: 0.12s;
-}
-
-.swipe-hand {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: swipe-hand 1.7s ease-in-out infinite;
-}
-
-@keyframes swipe-chevron {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: translateY(3px);
-  }
-  45% {
-    opacity: 1;
-    transform: translateY(-5px);
-  }
-}
-
-@keyframes swipe-hand {
-  0%,
-  100% {
-    transform: translateY(5px);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -129,6 +87,33 @@ textarea:focus-visible {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* A small double hop every 2.5s, resting in between, to point out the next step. */
+.nudge {
+  animation: nudge 2.5s 1s infinite;
+}
+
+.nudge:active {
+  animation: none;
+}
+
+@keyframes nudge {
+  0%,
+  16%,
+  26%,
+  100% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  8% {
+    transform: translateY(-8px);
+    animation-timing-function: ease-in;
+  }
+  21% {
+    transform: translateY(-3px);
+    animation-timing-function: ease-in;
   }
 }
 
@@ -168,14 +153,8 @@ textarea:focus-visible {
   overflow-anchor: none;
 }
 
-.swipe-cue-paused .swipe-chevron,
-.swipe-cue-paused .swipe-hand {
-  animation: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .swipe-chevron,
-  .swipe-hand {
+  .nudge {
     animation: none;
   }
 
