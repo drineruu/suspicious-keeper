@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import SecretSwipeCard from './SecretSwipeCard.vue'
+import SecretHoldCard from './SecretHoldCard.vue'
 
 const props = defineProps({
   playerName: {
@@ -28,8 +28,6 @@ const props = defineProps({
 const emit = defineEmits(['seen'])
 
 const headingRef = ref(null)
-const isCardOpen = ref(false)
-const hasSeen = ref(false)
 
 const playerName = props.playerName
 const isImpostor = props.isImpostor
@@ -37,40 +35,22 @@ const secretWord = props.secretWord
 const hintWord = props.hintWord
 const showHint = props.showHint
 
-function onRoleSeen() {
-  isCardOpen.value = true
-  hasSeen.value = true
-  emit('seen')
-}
-
 onMounted(() => {
   headingRef.value?.focus({ preventScroll: true })
 })
 </script>
 
 <template>
-  <div class="text-center">
-    <p class="eyebrow text-pine">Pass the phone to</p>
-    <h1 ref="headingRef" tabindex="-1" class="mt-3 font-archivo text-4xl tracking-wide text-ink">
-      {{ playerName }}
-    </h1>
-
-    <div class="mt-6">
-      <SecretSwipeCard
-        :player-name="playerName"
-        :is-impostor="isImpostor"
-        :secret-word="secretWord"
-        :hint-word="hintWord"
-        :show-hint="showHint"
-        @seen="onRoleSeen"
-        @closed="isCardOpen = false"
-      />
-    </div>
-
-    <p class="mt-4 flex min-h-10 items-center justify-center text-sm text-muted" aria-live="polite">
-      <template v-if="isCardOpen">Memorize it! The card hides itself in a moment.</template>
-      <template v-else-if="!hasSeen">Swipe up to see your role.</template>
-      <template v-else>Pass the phone when you're ready.</template>
-    </p>
+  <!-- The padding leaves room for the card's edges to swing out as it turns. -->
+  <div class="py-8">
+    <h1 ref="headingRef" tabindex="-1" class="sr-only">Pass the phone to {{ playerName }}</h1>
+    <SecretHoldCard
+      :player-name="playerName"
+      :is-impostor="isImpostor"
+      :secret-word="secretWord"
+      :hint-word="hintWord"
+      :show-hint="showHint"
+      @seen="emit('seen')"
+    />
   </div>
 </template>

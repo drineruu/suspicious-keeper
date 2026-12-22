@@ -8,7 +8,8 @@ function git(command) {
 
 function githubOrigin() {
   const remote = git('git remote get-url origin')
-  const match = remote.match(/github\.com[:/]([^/]+)\/([^/.]+?)(?:\.git)?$/i)
+  // Also accepts SSH host aliases from ~/.ssh/config, such as git@github-personal:owner/repo.git
+  const match = remote.match(/github[\w.-]*[:/]([^/]+)\/([^/]+?)(?:\.git)?$/i)
 
   if (!match) {
     throw new Error(`Could not read a GitHub owner/repo from origin: ${remote}`)

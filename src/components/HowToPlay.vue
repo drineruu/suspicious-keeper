@@ -9,7 +9,7 @@ const steps = [
   'The game secretly chooses a word.',
   'One or more players are secretly selected as impostors. Everyone else is a Keeper.',
   'Pass the phone around.',
-  'Each player privately swipes up to see their role. Keepers see the secret word. Impostors may see a hint.',
+  'Each player privately presses and holds the card to see their role. Keepers see the secret word. Impostors may see a hint.',
   'Once everyone has seen their role, the app picks who starts the round.',
   'Give clues around the group, then vote out who you think is an impostor.',
   'If you vote out an impostor, you see how many are left. If the last impostor is voted out, they can still try to guess the word — you decide who won.',
